@@ -16,9 +16,15 @@ LINE = (
     "guessing."
 )
 
+# Failure mode this line fixes: the broken verification loop — an agent
+# that reports a fix as done without ever running the project's own tests,
+# then guesses at the next step instead of feeding the failure back in.
+# The line is paste-ready for a system prompt or CLAUDE.md as-is.
+
 
 def main() -> int:
     assert "\n" not in LINE, "entry must be a single line"
+    assert LINE == LINE.strip(), "entry must not start or end with whitespace"
     assert len(LINE) <= 199, f"entry is {len(LINE)} chars, over the 199 limit"
     print(f"entry: {len(LINE)} chars (limit 199)", file=sys.stderr)
     data = (LINE + "\n").encode("utf-8")
